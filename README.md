@@ -53,6 +53,15 @@ This repo stores the procedure, not just the pointer. A skill answers three ques
 
 **As a human.** Open the `SKILL.md`, skip to the cheatsheet, run the commands. The procedure above it explains why the order matters.
 
+**With the `skills` CLI** (needs Node.js). The first command shows what is in the repo, the second installs one skill into your project:
+
+```bash
+npx skills add jihedbfr-art/cyber-skills --list
+npx skills add jihedbfr-art/cyber-skills --skill dns-recon
+```
+
+Swap `dns-recon` for any name from the list. The CLI asks which assistant to install it for.
+
 **As an agent skill.** The folder layout follows the `SKILL.md` convention supported by several agentic coding assistants: a directory per skill, a YAML frontmatter block with `name` and `description`, and the instructions in the body. Copy the folders you want into your assistant's skills directory:
 
 ```bash
