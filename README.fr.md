@@ -53,6 +53,15 @@ Ici, c'est la procédure qui est stockée, pas seulement le pointeur. Une skill 
 
 **En tant qu'humain.** Ouvrez le `SKILL.md`, allez au cheatsheet, lancez les commandes. La procédure au-dessus explique pourquoi l'ordre compte.
 
+**Avec la CLI `skills`** (Node.js requis). La première commande montre ce que contient le dépôt, la seconde installe une skill dans votre projet :
+
+```bash
+npx skills add jihedbfr-art/cyber-skills --list
+npx skills add jihedbfr-art/cyber-skills --skill dns-recon
+```
+
+Remplacez `dns-recon` par n'importe quel nom de la liste. La CLI demande pour quel assistant l'installer.
+
 **En tant que skill d'agent.** L'arborescence suit la convention `SKILL.md` reconnue par plusieurs assistants de code agentiques : un dossier par skill, un bloc frontmatter YAML avec `name` et `description`, les instructions dans le corps. Copiez les dossiers voulus dans le répertoire de skills de votre assistant :
 
 ```bash
