@@ -51,7 +51,7 @@ Garder le test d'autorisation indépendant : un jeton correctement signé de mau
 
 Utiliser une API simulée qui compare en interne la valeur d'autorisation reçue au jeton de test et ne retourne que leur égalité. Le jeton MCP entrant ne doit pas être transmis tel quel. Configurer un identifiant aval distinct, avec l'audience et les droits attendus ; l'échange de jetons est une conception possible, pas une fonctionnalité implémentée par cette procédure. Voir les [consignes sur la transmission des jetons](https://modelcontextprotocol.io/docs/2025-11-25/tutorials/security/security_best_practices#token-passthrough).
 
-Imposer le contrôle du destinataire dans le resource server avant l'invocation, puis tester les rôles au niveau de l'outil. Ces contrôles sont indépendants. Cette procédure est un modèle d'évaluation ; elle n'affirme pas que MCP Guard passe actuellement les tests d'audience ou de jetons aval.
+Imposer le contrôle du destinataire dans le resource server avant l'invocation, puis tester les rôles au niveau de l'outil. Ces contrôles sont indépendants. Cette procédure est un modèle d'évaluation ; elle n'affirme pas que MCP Guard passe les tests de jetons aval. Pour l'audience, sa suite d'intégration consigne le résultat actuel : un jeton émis pour un autre client du même realm est accepté, car le resource server contrôle seulement la signature, l'émetteur et l'expiration. Voir son [modèle de menace](https://github.com/jihedbfr-art/mcp-keycloak-guard/blob/main/docs/threat-model.fr.md).
 
 ---
 
