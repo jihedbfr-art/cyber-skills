@@ -51,7 +51,7 @@ Keep the authorization test independent: a properly signed wrong-audience token 
 
 Use a mock API that compares its received authorization value with the test token internally and reports only equality. The inbound MCP token must not be forwarded unchanged. Configure a separate downstream credential with the intended audience and permissions; token exchange is one possible design, not implemented by this procedure. See the [token-passthrough guidance](https://modelcontextprotocol.io/docs/2025-11-25/tutorials/security/security_best_practices#token-passthrough).
 
-Enforce recipient validation in the resource server before dispatch, then test roles at the tool boundary. These are independent checks. This procedure is an assessment template; it does not claim that MCP Guard currently passes audience or downstream-token tests.
+Enforce recipient validation in the resource server before dispatch, then test roles at the tool boundary. These are independent checks. This procedure is an assessment template; it does not claim that MCP Guard passes downstream-token tests. For audience, its integration suite records the current result: a token issued for another client of the same realm is accepted, because the resource server checks signature, issuer and expiry only. See its [threat model](https://github.com/jihedbfr-art/mcp-keycloak-guard/blob/main/docs/threat-model.md).
 
 ---
 
